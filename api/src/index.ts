@@ -1,7 +1,8 @@
 import express from 'express';
-import swaggerJsdoc from 'swagger-jsdoc';
 import swaggerUi from 'swagger-ui-express';
 import cors from 'cors';
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import deliveryRoutes from './routes/delivery';
 import orderDetailDeliveryRoutes from './routes/orderDetailDelivery';
 import productRoutes from './routes/product';
@@ -12,6 +13,7 @@ import headquartersRoutes from './routes/headquarters';
 import supplierRoutes from './routes/supplier';
 import { initializeDatabase } from './init-db';
 import { errorHandler } from './utils/errors';
+import { swaggerServers } from './swagger-options';
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -42,29 +44,10 @@ app.use(
   }),
 );
 
-const swaggerOptions = {
-  definition: {
-    openapi: '3.0.0',
-    info: {
-      title: 'Express API with Swagger',
-      version: '1.0.0',
-      description: 'REST API documentation using Swagger/OpenAPI',
-    },
-    servers: [
-      {
-        url: `http://localhost:${port}`,
-        description: 'Development server (HTTP)',
-      },
-      {
-        url: `https://localhost:${port}`,
-        description: 'Development server (HTTPS)',
-      },
-    ],
-  },
-  apis: ['./src/models/*.ts', './src/routes/*.ts'],
-};
-
-const swaggerDocs = swaggerJsdoc(swaggerOptions);
+const swaggerDocs: { servers: ReturnType<typeof swaggerServers> } = JSON.parse(
+  readFileSync(join(__dirname, '..', 'api-swagger.json'), 'utf8'),
+);
+swaggerDocs.servers = swaggerServers(port);
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocs));
 
 app.get('/api-docs.json', (req, res) => {

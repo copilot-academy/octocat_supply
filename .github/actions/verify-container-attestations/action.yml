@@ -86,7 +86,7 @@ runs:
         echo "$VERIFICATION_TYPE verification completed"
 
     - name: Generate Summary Report
-      uses: actions/github-script@v8
+      uses: actions/github-script@v9
       env:
         GH_HOSTNAME: ${{ env.GH_HOSTNAME }}
       with:

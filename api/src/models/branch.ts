@@ -11,6 +11,7 @@
  *       properties:
  *         branchId:
  *           type: integer
+ *           readOnly: true
  *           description: The unique identifier for the branch
  *         headquartersId:
  *           type: integer
@@ -24,6 +25,12 @@
  *         phone:
  *           type: string
  *           description: Contact phone number for the branch
+ *         description:
+ *           type: string
+ *           description: Additional details about the branch
+ *         contactPerson:
+ *           type: string
+ *           description: Name of the primary contact person
  *         email:
  *           type: string
  *           format: email

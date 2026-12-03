@@ -6,8 +6,8 @@ export default defineConfig({
     globals: false,
     environment: 'node',
     coverage: {
-      // Include json-summary so CI can read api/coverage/coverage-summary.json
-      reporter: ['text', 'json', 'json-summary', 'html'],
+      // cobertura is uploaded to GitHub Code Quality (coverage/cobertura-coverage.xml)
+      reporter: ['text', 'json', 'json-summary', 'html', 'cobertura'],
     },
     exclude: ['dist/**', 'node_modules/**', 'database/**']
   },
