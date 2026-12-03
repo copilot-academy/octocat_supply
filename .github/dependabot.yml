@@ -1,3 +1,4 @@
+# Groups default to version updates; keep security updates in explicit groups.
 version: 2
 updates:
   - package-ecosystem: "npm"
@@ -8,7 +9,14 @@ updates:
       - "dependencies"
       - "frontend"
       ## Grouping all frontend deps - the team decided they want to update once a week
+    ignore:
+      - dependency-name: "typescript"
+        versions: [">= 7.0.0"]
     groups:
+      frontend-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
       all-frontend:
         patterns:
           - "*"
@@ -20,8 +28,16 @@ updates:
     labels:
       - "dependencies"
       - "backend"
+      - "nodejs"
     ## Separating Dev- and Prod-Dependencies in Backend
+    ignore:
+      - dependency-name: "typescript"
+        versions: [">= 7.0.0"]
     groups:
+      backend-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
       backend-prod:
         dependency-type: "production"
         patterns:
@@ -39,6 +55,10 @@ updates:
       - "dependencies"
       - "actions"
     groups:
+      actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
       all-actions:
         patterns:
           - "*"
@@ -52,6 +72,10 @@ updates:
       - "frontend"
       - "docker"
     groups:
+      frontend-docker-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
       all-frontend:
         patterns:
           - "*"
@@ -64,8 +88,12 @@ updates:
       - "dependencies"
       - "backend"
       - "docker"
-      - "{{ demo_options.backend }}"
+      - "nodejs"
     groups:
+      backend-docker-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
       all-docker:
         patterns:
           - "*"

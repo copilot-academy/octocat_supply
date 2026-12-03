@@ -6,7 +6,7 @@ This guide provides instructions for building, running, and testing the OctoCAT 
 
 
 
-- Node.js (version 18 or higher)
+- Node.js 24.15 or later in the 24.x line, or Node.js 26+
 - npm (latest version recommended)
 
 - Docker/Podman (optional, for containerization)
@@ -186,7 +186,11 @@ cd frontend && npm run lint
 cd api && npm run lint
 ```
 
+To regenerate the checked-in OpenAPI specification after changing API routes or models:
 
+```bash
+cd api && npm run swagger:generate
+```
 
 
 
@@ -206,3 +210,5 @@ The project includes Dockerfiles for both API and Frontend components and a dock
 # Build and start using Docker Compose
 docker-compose up --build
 ```
+
+The API image installs the build tools needed for `better-sqlite3` on Alpine and verifies the native module with an in-memory SQLite query.
